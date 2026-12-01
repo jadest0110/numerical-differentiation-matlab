@@ -5,7 +5,7 @@ An undergraduate numerical analysis project comparing real-axis finite differenc
 ## Objectives and methods
 
 - **Forward finite difference:** estimate the first derivative using real function evaluations and examine the competition between $O(h)$ truncation error and $O(\epsilon_{\mathrm{mach}}/h)$ roundoff amplification.
-- **Complex-step approximation:** estimate the first derivative of an analytic function that is real-valued on the real axis, using $\operatorname{Im}(f(x+ih))/h$. This has $O(h^2)$ truncation error and avoids subtracting nearly equal real function values.
+- **Complex-step approximation:** estimate the first derivative of an analytic function that is real-valued on the real axis, using $\frac{\mathrm{Im}(f(x+ih))}{h}$. This has $O(h^2)$ truncation error and avoids subtracting nearly equal real function values.
 - **Cauchy–FFT differentiation:** sample an analytic function on a circular contour, recover normalized Fourier coefficients via FFT, and compute derivatives of orders zero through a requested maximum order (less than the number of samples).
 - **Fifth-derivative central finite difference:** compare a second-order-accurate six-point stencil against the contour-based method and investigate the effect of $h^{-5}$ roundoff amplification.
 
