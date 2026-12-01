@@ -6,7 +6,7 @@ This project compares real-axis finite differences with complex-variable methods
 
 - **Forward finite difference:** approximates the first derivative using real function evaluations. Its leading truncation error is $O(h)$, while roundoff can be amplified on the order of $O(\epsilon_{\mathrm{mach}}/h)$.
 - **Complex-step approximation:** estimates the first derivative of an analytic function that is real-valued on the real axis using
-  $$f'(x) \approx \frac{\operatorname{Im}(f(x+ih))}{h}.$$
+  $$f'(x) \approx \frac{\mathrm{Im}(f(x+ih))}{h}.$$
   The method has $O(h^2)$ truncation error and avoids subtracting two nearly equal real function values.
 - **Cauchy–FFT differentiation:** samples an analytic function on a circular contour and uses FFT coefficients to approximate derivatives of several orders. For a contour of radius $r$ around $z_0$,
   $$
@@ -29,7 +29,7 @@ The forward finite-difference error first decreases as truncation error falls, t
 
 ![Forward finite difference and complex-step error comparison](figures/first_derivative_error.png)
 
-*Absolute error against step size for $f(x)=\sin(x)$ at $x=\pi/4$. The plotted complex-step curve uses machine epsilon as a lower display floor on the logarithmic axis; this does not alter the error values stored by the code.*
+*Absolute error against step size for f(x) = sin(x) at x = pi/4. The plotted complex-step curve uses machine epsilon as a lower display floor on the logarithmic axis; this does not alter the error values stored by the code.*
 
 ### 2. High-order derivatives using Cauchy–FFT
 
@@ -54,7 +54,7 @@ For the fixed radius $r=0.4$, the error decreases substantially as $N$ increases
 
 ![Cauchy-FFT accuracy against the number of contour points](figures/cauchy_fft_convergence.png)
 
-*Absolute error in the fifth-derivative estimate as the number of contour points $N$ increases, with fixed radius $r=0.4$.*
+*Absolute error in the fifth-derivative estimate as the number of contour points N increases, with fixed radius r = 0.4.*
 
 ### 3. Fifth-derivative finite-difference comparison
 
